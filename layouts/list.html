@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+
+<ul class="post-list">
+  {{ range .Pages.ByDate.Reverse }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Summary }}<p class="summary">{{ . | plainify | truncate 200 }}</p>{{ end }}
+  </li>
+  {{ else }}
+  <li class="empty">Todavía no hay publicaciones en esta sección.</li>
+  {{ end }}
+</ul>
+{{ end }}

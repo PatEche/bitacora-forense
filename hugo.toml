@@ -1,0 +1,29 @@
+baseURL = 'https://PatEche.github.io/bitacora-forense/'
+locale = 'es-AR'
+defaultContentLanguage = 'es'
+title = 'Bitácora Forense'
+enableRobotsTXT = true
+summaryLength = 30
+
+[taxonomies]
+  tag = 'tags'
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = 'PatEche'
+  description = 'Bitácora de laboratorio de informática forense: casos, herramientas e informes periciales sobre evidencia simulada o pública.'
+  github = 'https://github.com/PatEche'
+
+[markup]
+  [markup.highlight]
+    style = 'github-dark'
+    lineNos = false
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML', 'RSS']

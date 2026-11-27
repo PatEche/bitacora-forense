@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "es-AR" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{ with .Permalink }}<link rel="canonical" href="{{ . }}">{{ end }}
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  {{ if .IsPage }}
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <nav class="site-nav">
+        <a href="{{ "bitacora/" | relURL }}">Bitácora</a>
+        <a href="{{ "laboratorio/" | relURL }}">Laboratorio</a>
+        <a href="{{ "informes/" | relURL }}">Informes</a>
+        <a href="{{ "sobre-mi/" | relURL }}">Sobre mí</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>{{ site.Params.author }} · {{ now.Year }}</p>
+      <p class="disclaimer">
+        Los contenidos de este sitio son ejercicios de laboratorio sobre evidencia simulada o
+        pública. No constituyen pericias, asesoramiento legal ni opinión sobre casos reales.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
